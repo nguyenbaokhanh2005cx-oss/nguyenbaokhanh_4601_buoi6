@@ -1,0 +1,33 @@
+@model IEnumerable<nguyenbaokhanh_4601_buoi6.Models.Category>
+
+@{
+    ViewData["Title"] = "Quản lý danh mục";
+}
+
+<h2>Danh sách danh mục</h2>
+<p>
+    <a asp-action="Create" class="btn btn-success">Thêm danh mục</a>
+    <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="btn btn-secondary">Về Admin</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Tên danh mục</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Sửa</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="text-danger">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

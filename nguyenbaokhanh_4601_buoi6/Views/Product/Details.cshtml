@@ -1,0 +1,27 @@
+@model nguyenbaokhanh_4601_buoi6.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<h2>@Model.Name</h2>
+<hr />
+<div class="row">
+    <div class="col-md-5">
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" class="img-fluid rounded" alt="@Model.Name" />
+        }
+    </div>
+    <div class="col-md-7">
+        <dl class="row">
+            <dt class="col-sm-3">Giá bán</dt>
+            <dd class="col-sm-9 text-danger fw-bold">@Model.Price.ToString("N0") đ</dd>
+            <dt class="col-sm-3">Danh mục</dt>
+            <dd class="col-sm-9">@Model.Category?.Name</dd>
+            <dt class="col-sm-3">Mô tả</dt>
+            <dd class="col-sm-9">@Model.Description</dd>
+        </dl>
+        <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
+    </div>
+</div>

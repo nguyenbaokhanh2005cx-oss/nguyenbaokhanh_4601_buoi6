@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Quản trị";
+}
+
+<h2>Bảng điều khiển Admin</h2>
+<p class="lead">Quản lý cửa hàng TMĐT</p>
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Sản phẩm</h5>
+                <p class="card-text">Thêm, sửa, xóa sản phẩm</p>
+                <a asp-area="Admin" asp-controller="Product" asp-action="Index" class="btn btn-primary">Quản lý sản phẩm</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Danh mục</h5>
+                <p class="card-text">Thêm, sửa, xóa danh mục (kèm sản phẩm thuộc danh mục)</p>
+                <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="btn btn-primary">Quản lý danh mục</a>
+            </div>
+        </div>
+    </div>
+</div>

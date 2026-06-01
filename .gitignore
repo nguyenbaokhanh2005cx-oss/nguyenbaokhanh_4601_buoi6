@@ -1,0 +1,26 @@
+## Build
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Rider
+.idea/
+
+## User-specific
+appsettings.Development.json
+
+## OS
+Thumbs.db
+.DS_Store
+
+## NuGet
+*.nupkg
+project.lock.json

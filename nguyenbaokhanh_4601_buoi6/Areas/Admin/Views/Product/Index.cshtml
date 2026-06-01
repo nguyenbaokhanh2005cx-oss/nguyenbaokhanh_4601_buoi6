@@ -1,0 +1,43 @@
+@model IEnumerable<nguyenbaokhanh_4601_buoi6.Models.Product>
+
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+}
+
+<h2>Danh sách sản phẩm</h2>
+<p>
+    <a asp-action="Create" class="btn btn-success">Tạo mới</a>
+    <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="btn btn-secondary">Về Admin</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Tên</th>
+            <th>Giá</th>
+            <th>Danh mục</th>
+            <th>Hình ảnh</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Price.ToString("N0")</td>
+                <td>@item.Category?.Name</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                    {
+                        <img src="@item.ImageUrl" width="80" alt="@item.Name" />
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Sửa</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Chi tiết</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="text-danger">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
